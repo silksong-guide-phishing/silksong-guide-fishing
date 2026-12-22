@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silksong · Registro de pesca | Fishing Tracker</title>
+<meta name="description" content="Registro de los 60 peces de Hollow Knight: Silksong – Sea of Sorrow. Fishing checklist with zones, maps and lures in Spanish and English.">
+<meta name="theme-color" content="#11151c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Silksong Fishing Tracker">
+<meta property="og:description" content="Track all 60 fish, fishing spots and lures in Sea of Sorrow. ES / EN.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="fish-data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><div class="brand">Hollow Knight · Silksong / Sea of Sorrow</div><div class="language"><label for="language" data-i18n="language">Idioma</label><select id="language" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select></div></header>
+<section class="hero"><div><h1 data-i18n="title">Registro de pesca</h1><p class="subtitle" data-i18n="subtitle">Los 60 peces de Telalejana, organizados por zona. Marca tus capturas y consulta el mapa de cada punto de pesca.</p></div><div class="hero-panel"><div class="progress-heading"><div><span data-i18n="caught">Capturados</span><br><strong id="total">0 / 60</strong></div><span id="percent">0%</span></div><progress class="progress-native" id="progressbar" max="60" value="0" aria-label="Progreso de capturas"></progress><span id="remaining" class="muted">60 pendientes</span></div></section>
+<div class="stats" id="stats"></div>
+<div class="layout">
+<aside class="sidebar"><h2 data-i18n="zones">Zonas</h2><nav id="zoneNav"></nav></aside>
+<main>
+<div class="tools">
+<label class="sr-only" for="search" data-i18n="searchLabel">Buscar</label><input id="search" type="search" placeholder="Buscar pez, número o zona…" autocomplete="off">
+<label class="sr-only" for="baitFilter" data-i18n="lureLabel">Tipo de cebo</label><select id="baitFilter"><option value="" data-i18n="allLures">Todos los cebos</option><option value="Normal" data-i18n="normal">Normal</option><option value="Lava" data-i18n="lava">Lava</option><option value="Saviavida" data-i18n="lifeblood">Saviavida</option></select>
+<label class="sr-only" for="statusFilter" data-i18n="statusLabel">Estado</label><select id="statusFilter"><option value="" data-i18n="allFish">Todos los peces</option><option value="pending" data-i18n="pendingOnly">Solo pendientes</option><option value="done" data-i18n="caughtOnly">Solo capturados</option></select>
+<select id="mobileZone" class="mobile-zone" aria-label="Zona"></select>
+</div>
+<div class="secondary"><button class="button" id="export" data-i18n="export">Exportar progreso</button><button class="button" id="import" data-i18n="import">Importar progreso</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="button danger" id="reset" data-i18n="reset">Reiniciar</button><span id="visible" class="status"></span></div>
+<p class="storage-note" id="saveStatus" aria-live="polite"></p>
+<div id="catalog"></div>
+<div class="milestones" id="milestones"></div>
+</main>
+</div>
+<footer class="footer"><p class="footnote" data-i18n="footer">Registro no oficial hecho por fans. Hollow Knight: Silksong, nombres e imágenes pertenecen a sus respectivos titulares.</p></footer>
+</div>
+<dialog id="modal" class="modal"><div class="modal-head"><div><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><button id="modalClose" class="button" data-i18n="close" aria-label="Cerrar imagen">Cerrar ✕</button></div><img id="modalImg" alt=""><p id="modalError" class="hide" data-i18n="imageError">No se pudo cargar la imagen.</p></dialog>
+</body>
+</html>
